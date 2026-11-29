@@ -1,16 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token protocols, ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true">
-<noscript><p>This radar needs JavaScript: its data is in data.js beside this page, and the board is rendered from it with no network.</p></noscript>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="dot"></span>Token Radar</div>
+    <div class="masthead-meta" id="snapshot-line">Snapshot loading…</div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <h1 id="headline">Protocols with no token yet, ranked by implied value</h1>
+    <p id="lede">Every protocol below records no token on DefiLlama, and none of them is a wrapped, staked or bridged product of a token that already trades. The implied value is this radar's own estimate from each protocol's TVL, its seven-day growth, how long it has run with no token, and how many chains it runs on. It is a model, not a promise, and a launch is never guaranteed.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="spotlight">
+    <h2>Top 5 by implied value</h2>
+    <div class="cards" id="top5"></div>
+  </section>
+
+  <section class="controls">
+    <label>Search
+      <input id="q" type="search" placeholder="Search name, category or chain" autocomplete="off">
+    </label>
+    <label>Category
+      <select id="category"><option value="">All categories</option></select>
+    </label>
+    <label>Chain
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label>Scope
+      <select id="scope">
+        <option value="all">Watchlist + early</option>
+        <option value="watchlist">Watchlist only</option>
+        <option value="early">Early only</option>
+      </select>
+    </label>
+    <div class="tabs" role="tablist">
+      <button id="tab-pre" class="tab active" type="button">Pre-token</button>
+      <button id="tab-live" class="tab" type="button">Live token</button>
+    </div>
+  </section>
+
+  <p class="rowcount" id="rowcount"></p>
+
+  <section class="board-wrap">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank">Rank</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="tvl_usd">TVL</th>
+          <th data-sort="change_7d">7d</th>
+          <th data-sort="age_days">Age</th>
+          <th data-sort="implied_value_usd">Implied value</th>
+          <th data-sort="xtvl">xTVL</th>
+          <th data-sort="scope">Scope</th>
+          <th>Token</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <table class="board" id="live-board" hidden>
+      <thead>
+        <tr>
+          <th>Protocol</th>
+          <th>TVL</th>
+          <th>7d</th>
+          <th>Market cap</th>
+          <th>Symbol</th>
+        </tr>
+      </thead>
+      <tbody id="live-rows"></tbody>
+    </table>
+  </section>
+
+  <section class="detail" id="detail" hidden>
+    <button class="close" id="detail-close" type="button">Close ×</button>
+    <h2 id="detail-name"></h2>
+    <p class="detail-sub" id="detail-sub"></p>
+    <div class="detail-grid">
+      <div>
+        <h3>How the value is worked out</h3>
+        <table class="model" id="detail-model"></table>
+        <p class="fine" id="detail-check"></p>
+      </div>
+      <div>
+        <h3>Why it ranks here</h3>
+        <p id="detail-why"></p>
+        <h3>What could be wrong</h3>
+        <p id="detail-risk"></p>
+      </div>
+    </div>
+    <h3>Farm plan</h3>
+    <ol class="plan" id="detail-plan"></ol>
+  </section>
+
+  <footer class="foot">
+    <p>Implied value is the radar's own claim, built only from the snapshot's figures: TVL, seven-day growth, age with no token, and chain count. No protocol name is special-cased. A protocol that records no token may still have one its DefiLlama record does not carry. Nothing here is investment advice.</p>
+  </footer>
 </main>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
