@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/token-radar-01/dexingouyang-cmd/makefun-token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 [![reward](https://make.fun/badge/token-radar-01/dexingouyang-cmd/makefun-token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-A token launch radar: 178 pre-token protocols ranked by implied value, from a sealed DefiLlama snapshot. The watchlist (40 protocols with at least $50M of TVL and no token on record) is the floor; the early radar adds every other protocol in the snapshot that passes the same test — no token, no wrapped or staked product, no bridge, no version marker. Live-token protocols are set aside with their market caps, never mixed into the ranking.
+A token launch radar: pre-token protocols ranked by implied value, from a sealed DefiLlama snapshot. The watchlist (40 protocols with at least $50M of TVL and no token on record) is the floor; the early radar adds every other protocol in the snapshot that passes the same test — no token, no wrapped or staked product, no bridge, no version marker. Live-token protocols are set aside with their market caps, never mixed into the ranking.
 
 Bounty: https://make.fun/bounty/token-radar-01
 Slug: `token-radar-01` — $1,325 in USDC, 10 places (1st $1,000, 2nd–5th $50, 6th–10th $25). Deadline: 2026-12-14 18:00 Beijing time (2026-12-14 10:00 UTC).
@@ -26,7 +26,7 @@ Implied value follows only from the snapshot's own figures — TVL, seven-day gr
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
 ```
 
-`main.ts` (Node 22, standard library only) reads `/input/snapshot.json`, writes `/output/board.json` (178 rows, ranks 1–178, non-increasing implied values), `/output/data.js` for the dashboard, copies `dashboard/` and `screenshots/` to `/output`, and writes `/output/dossier.json` with the vendored `vendor/makefun-board.ts` library. Both runs write the same bytes.
+`main.ts` (Node 22, standard library only) reads `/input/snapshot.json`, writes `/output/board.json` (ranks 1–N, non-increasing implied values), `/output/data.js` for the dashboard, copies `dashboard/` and `screenshots/` to `/output`, and writes `/output/dossier.json` with the vendored `vendor/makefun-board.ts` library. Two runs write the same bytes.
 
 ## Files
 
@@ -39,7 +39,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.js
 
 ## The dashboard
 
-Open `out/dashboard/index.html` after a run (it reads `out/data.js`). The board shows rank, protocol, TVL, seven-day growth, age, implied value, the implied/TVL multiple (xTVL), and whether the row is from the watchlist or the early radar. Selecting a row opens its detail view: the model's inputs and multipliers, why it ranks where it does, the risks in its own figures, and a farm plan whose steps each name a cost and a time.
+Open `out/dashboard/index.html` after a run (it reads `out/data.js`). The board shows rank, protocol, TVL, seven-day growth, age, implied value, the implied/TVL multiple (xTVL), and whether the row is from the watchlist or the early radar. Selecting a row opens its detail view: the model's inputs and multipliers, why it ranks where it does, the risks in its own figures, and a farm plan whose steps each name a cost and a time. The page recomputes each row and states whether it matches board.json.
 
 ---
 
